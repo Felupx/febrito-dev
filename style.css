@@ -1,0 +1,349 @@
+/* ==========================================================================
+   febrito.dev — Portfólio em Construção
+   Estilo minimalista, moderno e divertido com pegada cartoon/quadrinhos
+   ========================================================================== */
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0c3b46;
+  --ink-soft: #3a606a;
+  --accent: #14b8a6;
+  --accent-soft: #ccfbf1;
+  --dot: rgba(12, 59, 70, 0.08);
+  --shadow-ink: #0c3b46;
+
+  --font-display: "Fredoka", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.35px, transparent 1.35px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Centralização vertical e horizontal */
+.page {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.hero {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ==========================================================================
+   1. Balão de fala estilo quadrinhos
+   ========================================================================== */
+.speech-bubble {
+  position: relative;
+  background-color: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 0.95rem 1.35rem;
+  min-height: 4.4rem;
+  width: min(100%, 390px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+  margin-bottom: 1.45rem;
+  transform-origin: center bottom;
+}
+
+/* Setinha (borda externa) */
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 14px solid var(--ink);
+}
+
+/* Setinha (preenchimento interno) */
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 9.5px solid transparent;
+  border-right: 9.5px solid transparent;
+  border-top: 11px solid var(--surface);
+}
+
+.speech-text {
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 2.6vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+/* Animação "pop" ao trocar a mensagem */
+.speech-bubble.is-popping {
+  animation: bubble-pop 340ms var(--ease-bounce);
+}
+
+@keyframes bubble-pop {
+  0% {
+    transform: scale(0.92) translateY(3px);
+  }
+  55% {
+    transform: scale(1.05) translateY(-3px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ==========================================================================
+   2. Avatar interativo e animações cartoon
+   ========================================================================== */
+.avatar-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.15rem;
+}
+
+.avatar-button {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center bottom;
+  transition: transform 280ms var(--ease-bounce);
+}
+
+.avatar-button:focus-visible {
+  outline: 3px dashed var(--accent);
+  outline-offset: 8px;
+  border-radius: 24px;
+}
+
+/* Hover estilo cartoon: salto elástico + leve wiggle contínuo */
+.avatar-button:hover {
+  animation: cartoon-hover-wiggle 680ms var(--ease-bounce) forwards;
+}
+
+@keyframes cartoon-hover-wiggle {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-9px) scale(1.06) rotate(-4.5deg);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.05) rotate(4deg);
+  }
+  75% {
+    transform: translateY(-8px) scale(1.055) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(-6px) scale(1.05) rotate(0deg);
+  }
+}
+
+.avatar-img {
+  width: clamp(175px, 32vh, 235px);
+  height: clamp(175px, 32vh, 235px);
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+/* Clique estilo cartoon: squash and stretch (gelatina/elástico) */
+.avatar-img.is-squashing {
+  animation: cartoon-squash-stretch 540ms var(--ease-bounce);
+}
+
+@keyframes cartoon-squash-stretch {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  20% {
+    transform: scale(1.18, 0.80) translateY(6px);
+  }
+  45% {
+    transform: scale(0.88, 1.15) translateY(-10px);
+  }
+  68% {
+    transform: scale(1.06, 0.94) translateY(2px);
+  }
+  84% {
+    transform: scale(0.98, 1.03) translateY(-2px);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+
+/* Sombra sutil no chão abaixo do avatar */
+.avatar-shadow {
+  width: 118px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(12, 59, 70, 0.12);
+  margin-top: 0.25rem;
+  transition: transform 280ms var(--ease-bounce), opacity 280ms ease;
+}
+
+.avatar-button:hover + .avatar-shadow {
+  transform: scale(0.86);
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   3. Título e subtítulo
+   ========================================================================== */
+.brand {
+  margin-bottom: 1.65rem;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 0.45rem;
+}
+
+.brand-title span {
+  color: var(--accent);
+}
+
+.brand-subtitle {
+  font-size: clamp(0.95rem, 2.5vw, 1.04rem);
+  font-weight: 500;
+  color: var(--ink-soft);
+  max-width: 34ch;
+  margin-inline: auto;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   4. Ícones sociais
+   ========================================================================== */
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95rem;
+}
+
+.social-link {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 2.2px solid var(--ink);
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition:
+    transform 220ms var(--ease-bounce),
+    box-shadow 220ms var(--ease-bounce),
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.social-link svg {
+  width: 22px;
+  height: 22px;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  transform: translate(-2px, -3px) rotate(-3deg);
+  box-shadow: 5px 6px 0 var(--shadow-ink);
+  background-color: var(--accent-soft);
+  color: var(--ink);
+  outline: none;
+}
+
+.social-link:active {
+  transform: translate(2px, 2px) scale(0.96);
+  box-shadow: 1px 1px 0 var(--shadow-ink);
+}
+
+/* ==========================================================================
+   Responsividade e acessibilidade
+   ========================================================================== */
+@media (max-height: 640px) {
+  .speech-bubble {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1.1rem;
+    min-height: 3.8rem;
+  }
+
+  .avatar-img {
+    width: 155px;
+    height: 155px;
+  }
+
+  .brand {
+    margin-bottom: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-button,
+  .avatar-button:hover,
+  .avatar-img.is-squashing,
+  .speech-bubble.is-popping,
+  .social-link {
+    animation: none !important;
+    transition: none !important;
+  }
+}

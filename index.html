@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>febrito.dev — Portfólio em Construção</title>
+  <meta name="description" content="Portfólio de febrito.dev em construção. Em breve, projetos, experimentos e códigos novos por aqui." />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+
+  <!-- Tipografia moderna com leve pegada cartoon/quadrinhos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-label="Portfólio em construção">
+      <!-- 1. Balão de fala -->
+      <div class="speech-bubble" id="speech-bubble" role="status" aria-live="polite">
+        <p class="speech-text" id="speech-text">
+          Opa! Tô montando a casa por aqui. Clica em mim enquanto o café passa!
+        </p>
+      </div>
+
+      <!-- 2. Avatar interativo -->
+      <div class="avatar-stage">
+        <button
+          type="button"
+          class="avatar-button"
+          id="avatar-button"
+          aria-label="Interagir com o avatar de febrito.dev"
+          title="Clica em mim!"
+        >
+          <img
+            src="img/avatar-paz.png"
+            alt="Avatar ilustrado de febrito.dev"
+            class="avatar-img"
+            id="avatar-img"
+            width="240"
+            height="240"
+            draggable="false"
+          />
+        </button>
+        <div class="avatar-shadow" aria-hidden="true"></div>
+      </div>
+
+      <!-- 3. Título e subtítulo -->
+      <header class="brand">
+        <h1 class="brand-title">febrito<span>.dev</span></h1>
+        <p class="brand-subtitle">Portfólio em construção — novos projetos chegando em breve.</p>
+      </header>
+
+      <!-- 4. Ícones sociais -->
+      <nav class="social-links" aria-label="Redes sociais">
+        <!-- Substitua as URLs abaixo pelos seus perfis reais -->
+        <a
+          href="https://www.instagram.com/fe.dbrito/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          data-social="instagram"
+          aria-label="Instagram de febrito.dev"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" ry="5.5"></rect>
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/felipe-brito-14b61a260/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          data-social="linkedin"
+          aria-label="LinkedIn de febrito.dev"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+
+        <a
+          href="https://github.com/Felupx"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          data-social="github"
+          aria-label="GitHub de febrito.dev"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
