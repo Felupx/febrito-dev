@@ -72,9 +72,9 @@
   ];
 
   const SOCIAL_REACTIONS = {
-    instagram: {
+    twitter: {
       key: "paz",
-      message: "Bora lá pro Instagram! Sempre rola uns bastidores e ideias por lá.",
+      message: "Bora lá pro Twitter/X! Sempre rola uns devaneios e novidades por lá.",
     },
     linkedin: {
       key: "mirela",
